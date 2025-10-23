@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Co - To‘lov tizimi</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="icon" href="logo.jpg">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: #f4f7f9;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 40px 0;
+    }
+
+    .Moliya {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 30px;
+    }
+
+    .Moliya form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .Moliya input {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border 0.2s;
+    }
+
+    .Moliya input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .Moliya button {
+      background: #2563eb;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .Moliya button:hover { background: #1e40af; }
+
+    a {
+      text-decoration: none;
+      color: black;
+      font-size: 20px; 
+      margin-top: 10px;
+      display: block;
+      text-align: center;
+    }
+
+    .tolovlar {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .tolov-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
+    }
+
+    .timer {
+      background: #2563eb;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      font-size: 17px;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="timer" id="timer"></div>
+
+  <div class="Moliya">
+    <form id="tolovForm">
+      <input type="text" id="ism" placeholder="To‘lov qiluvchi ismi" required>
+      <input type="text" id="summasi" placeholder="To‘lov summasi (masalan: 450 000 yoki karta)" required>
+      <input type="text" id="kurs" placeholder="Kurs nomi" required>
+      <button type="submit">To‘lash</button>
+      <a href="index.html">Ortga</a>
+    </form>
+  </div>
+
+  <div class="tolovlar" id="tolovlar"></div>
+
+  <script>
+    const tolovlarDiv = document.getElementById("tolovlar");
+    const form = document.getElementById("tolovForm");
+
+    function yuklaTolovlar() {
+      const data = JSON.parse(localStorage.getItem("tolovlar") || "[]");
+      tolovlarDiv.innerHTML = data.length === 0 ? "<p>Hozircha hech kim to‘lov qilmagan.</p>" : "";
+      data.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "tolov-item";
+        div.innerHTML = `
+          <strong>${item.ism}</strong> — ${item.summasi} <br>
+          Kurs: ${item.kurs} <br>
+          Sana: ${item.sana} <br>
+          Keyingi to‘lov kuni: ${item.keyingi}
+        `;
+        tolovlarDiv.appendChild(div);
+      });
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const ism = document.getElementById("ism").value.trim();
+      const summasi = document.getElementById("summasi").value.trim();
+      const kurs = document.getElementById("kurs").value.trim();
+      if (!ism || !summasi || !kurs) return alert("Barcha maydonlarni to‘ldiring!");
+
+      const bugun = new Date();
+      const sana = bugun.toLocaleDateString("uz-UZ");
+      const keyingi = new Date(bugun);
+      keyingi.setMonth(keyingi.getMonth() + 1);
+      const keyingiSana = keyingi.toLocaleDateString("uz-UZ");
+
+      const yangiTolov = { ism, summasi, kurs, sana, keyingi: keyingiSana };
+      const data = JSON.parse(localStorage.getItem("tolovlar") || "[]");
+      data.push(yangiTolov);
+      localStorage.setItem("tolovlar", JSON.stringify(data));
+
+      form.reset();
+      yuklaTolovlar();
+      alert("To‘lov muvaffaqiyatli saqlandi!");
+    });
+
+    // Har oyning 2-sanasida avtomatik tozalash
+    const bugun = new Date();
+    const sanaBugun = bugun.getDate();
+    if (sanaBugun === 2) {
+      localStorage.removeItem("tolovlar");
+    }
+
+    // Taymer — oyning 2-sanasigacha qancha vaqt qolganini hisoblaydi
+    function updateTimer() {
+      const hozir = new Date();
+      const oy = hozir.getMonth();
+      const yil = hozir.getFullYear();
+      let tozalashSana = new Date(yil, oy, 2);
+      if (hozir.getDate() >= 2) tozalashSana = new Date(yil, oy + 1, 2);
+      const qolgan = tozalashSana - hozir;
+
+      const kun = Math.floor(qolgan / (1000 * 60 * 60 * 24));
+      const soat = Math.floor((qolgan / (1000 * 60 * 60)) % 24);
+      const min = Math.floor((qolgan / (1000 * 60)) % 60);
+
+      document.getElementById("timer").textContent = 
+        `Tozalanishigacha: ${kun} kun, ${soat} soat, ${min} daqiqa qoldi`;
+    }
+
+    setInterval(updateTimer, 60000);
+    updateTimer();
+    yuklaTolovlar();
+  </script>
+</body>
+</html>

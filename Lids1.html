@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Co - Guruhga qo'shish</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f5f9);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    header {
+      background: linear-gradient(120deg, #0ea5e9, #14b8a6, #86efac);
+      color: #fff;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .logo h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.3);
+      padding: 6px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(6px);
+      width: 260px;
+    }
+
+    .search-container i {
+      color: white;
+      font-size: 18px;
+      margin-right: 8px;
+    }
+
+    .search-container input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0284c7;
+      border: none;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 15px;
+      transition: 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover {
+      background: #0369a1;
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .table-container {
+      width: 90%;
+      margin: 40px auto;
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #0ea5e9;
+      color: white;
+      text-align: left;
+      padding: 14px;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 15px;
+    }
+
+    tr:hover {
+      background: #f0f9ff;
+    }
+
+    .action-btns button {
+      margin-right: 6px;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete-btn {
+      background: #ef4444;
+    }
+
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+
+    .send-btn {
+      background: #10b981;
+    }
+
+    .send-btn:hover {
+      background: #059669;
+    }
+
+    .score-btn {
+      background: #f59e0b;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    .score-btn:hover {
+      background: #d97706;
+    }
+
+    .score-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-value {
+      font-weight: bold;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      width: 380px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      animation: fadeIn 0.3s ease;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content h3 {
+      text-align: center;
+      color: #036666;
+      margin-bottom: 15px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #0ea5e9;
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      background: #0284c7;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="logo">
+      <h2>Infinite Co</h2>
+    </div>
+
+    <div class="header-right">
+      <button class="btn" id="openModal"><i class='bx bx-user-plus'></i> Guruhga qo'shish</button>
+      <a href="index.html" class="back-btn"><i class='bx bx-arrow-back'></i> Ortga</a>
+      <a href="top.html" class="btn"><i class='bx bx-trophy'></i> Reyting</a>
+    </div>
+  </header>
+
+  <div class="table-container">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ism</th>
+          <th>Familiya</th>
+          <th>Telefon</th>
+          <th>Dars vaqti</th>
+          <th>Kurs</th>
+          <th>Ball</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h3>Yangi guruhga qo'shish</h3>
+      <form id="orderForm">
+        <input type="text" id="ism" placeholder="Ism" required>
+        <input type="text" id="familiya" placeholder="Familiya" required>
+        <input type="text" id="tel" placeholder="Telefon raqam" required>
+        <input type="text" id="dars" placeholder="Dars vaqti" required>
+        <input type="text" id="kurs" placeholder="Kurs nomi" required>
+        <button type="submit" class="add-btn">Qo'shish</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const openModal = document.getElementById("openModal");
+    const closeModal = document.getElementById("closeModal");
+    const form = document.getElementById("orderForm");
+    const tbody = document.querySelector("#dataTable tbody");
+
+    openModal.onclick = () => modal.style.display = "flex";
+    closeModal.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+    function getData() {
+      return JSON.parse(localStorage.getItem("students")) || [];
+    }
+
+    function saveData(data) {
+      localStorage.setItem("students", JSON.stringify(data));
+    }
+
+    function renderTable() {
+      const data = getData();
+      tbody.innerHTML = "";
+      data.forEach((x, i) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${x.ism}</td>
+            <td>${x.familiya}</td>
+            <td>${x.tel}</td>
+            <td>${x.dars}</td>
+            <td>${x.kurs}</td>
+            <td class="score-display">
+              <button class="score-btn" onclick="changeScore(${i}, -10)">-</button>
+              <span class="score-value">${x.score || 0}</span>
+              <button class="score-btn" onclick="changeScore(${i}, 10)">+</button>
+            </td>
+            <td class="action-btns">
+              <button class="send-btn" onclick="sendToGroup(${i})">Chaqirish</button>
+              <button class="delete-btn" onclick="deleteRow(${i})">O'chirish</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const newData = {
+        ism: form.ism.value.trim(),
+        familiya: form.familiya.value.trim(),
+        tel: form.tel.value.trim(),
+        dars: form.dars.value.trim(),
+        kurs: form.kurs.value.trim(),
+        score: 0
+      };
+
+      const data = getData();
+      data.push(newData);
+      saveData(data);
+      renderTable();
+      modal.style.display = "none";
+      form.reset();
+    };
+
+    function deleteRow(index) {
+      const data = getData();
+      data.splice(index, 1);
+      saveData(data);
+      renderTable();
+    }
+
+    function changeScore(index, value) {
+      const data = getData();
+      if (!data[index].score) {
+        data[index].score = 0;
+      }
+      data[index].score += value;
+      if (data[index].score < 0) data[index].score = 0;
+      saveData(data);
+      renderTable();
+    }
+
+    function sendToGroup(index) {
+      const students = getData();
+      const person = students[index];
+      let groups = JSON.parse(localStorage.getItem("guruh")) || [];
+
+      // Dars vaqtiga qarab guruh yaratish
+      let group = groups.find(g => g.vqt === person.dars);
+      if (group) {
+        group.a.push(person);
+      } else {
+        groups.push({ vqt: person.dars, a: [person] });
+      }
+
+      // Guruh ma'lumotlarini saqlash
+      localStorage.setItem("guruh", JSON.stringify(groups));
+
+      // home.html uchun ham ma'lumotni saqlaymiz
+      let homeData = JSON.parse(localStorage.getItem("homeData")) || [];
+      homeData.push(person);
+      localStorage.setItem("homeData", JSON.stringify(homeData));
+
+      alert(`✅ ${person.ism} ${person.dars} guruhiga qo'shildi va home sahifasiga yuborildi!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderTable);
+
+    form.onsubmit = (e) => {
+  e.preventDefault();
+  const newData = {
+    ism: form.ism.value.trim(),
+    familiya: form.familiya.value.trim(),
+    tel: form.tel.value.trim(),
+    dars: form.dars.value.trim(),
+    kurs: form.kurs.value.trim(),
+    score: 0,
+    createdAt: new Date().toISOString() // Yangi qo'shildi
+  };
+
+  const data = getData();
+  data.push(newData);
+  saveData(data);
+  renderTable();
+  modal.style.display = "none";
+  form.reset();
+};
+  </script>
+</body>
+</html>

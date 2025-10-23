@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Co - O'quvchilar ro'yxati</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f5f9);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    header {
+      background: linear-gradient(120deg, #0ea5e9, #14b8a6, #86efac);
+      color: #fff;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .logo h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.3);
+      padding: 6px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(6px);
+      width: 300px;
+    }
+
+    .search-container i {
+      color: white;
+      font-size: 18px;
+      margin-right: 8px;
+    }
+
+    .search-container input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .search-container input::placeholder {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .table-container {
+      width: 90%;
+      margin: 40px auto;
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+
+    .search-section {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-input:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+    }
+
+    .clear-btn {
+      padding: 10px 15px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .clear-btn:hover {
+      background: #dc2626;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #0ea5e9;
+      color: white;
+      text-align: left;
+      padding: 14px;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 15px;
+    }
+
+    tr:hover {
+      background: #f0f9ff;
+    }
+
+    .highlight {
+      background-color: #fffbeb;
+      font-weight: bold;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .results-info {
+      margin-bottom: 15px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .date-info {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="logo">
+      <h2>Infinite Co - O'quvchilar ro'yxati</h2>
+    </div>
+
+    <div class="search-container">
+      <i class='bx bx-search'></i>
+      <input type="text" id="headerSearch" placeholder="Ism bo'yicha qidiruv...">
+    </div>
+
+    <div class="header-right">
+      <a href="index.html" class="back-btn"><i class='bx bx-arrow-back'></i> Ortga</a>
+    </div>
+  </header>
+
+  <div class="table-container">
+    <div class="search-section">
+      <input type="text" id="searchInput" class="search-input" placeholder="O'quvchi ismi bo'yicha qidirish...">
+      <button class="clear-btn" id="clearSearch">Tozalash</button>
+    </div>
+    
+    <div class="results-info" id="resultsInfo"></div>
+    
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ism</th>
+          <th>Familiya</th>
+          <th>Telefon</th>
+          <th>Dars vaqti</th>
+          <th>Kurs</th>
+          <th>Ball</th>
+          <th>Qo'shilgan sana</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    function getData() {
+      return JSON.parse(localStorage.getItem("students")) || [];
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('uz-UZ', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function renderStudentsTable(searchTerm = '') {
+      const data = getData();
+      const tbody = document.querySelector("#studentsTable tbody");
+      const resultsInfo = document.getElementById("resultsInfo");
+      
+      // Qo'shilish sanasi bo'yicha tartiblash (eng yangilari birinchi)
+      const sortedData = [...data].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      
+      // Qidiruvni amalga oshirish
+      let filteredData = sortedData;
+      if (searchTerm.trim() !== '') {
+        const term = searchTerm.toLowerCase();
+        filteredData = sortedData.filter(student => 
+          student.ism.toLowerCase().includes(term)
+        );
+      }
+      
+      tbody.innerHTML = "";
+      
+      if (filteredData.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="no-results">
+              <i class='bx bx-search' style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
+              Hech qanday o'quvchi topilmadi<br>
+              Boshqa ism bilan qayta urinib ko'ring
+            </td>
+          </tr>`;
+        resultsInfo.innerHTML = '';
+        return;
+      }
+      
+      // Natijalar haqida ma'lumot
+      if (searchTerm.trim() !== '') {
+        resultsInfo.innerHTML = `"<strong>${searchTerm}</strong>" bo'yicha <strong>${filteredData.length}</strong> ta o'quvchi topildi`;
+      } else {
+        resultsInfo.innerHTML = `Jami <strong>${filteredData.length}</strong> ta o'quvchi`;
+      }
+      
+      filteredData.forEach((student, index) => {
+        // Qidiruv so'zini ta'kidlash
+        const highlightText = (text, searchTerm) => {
+          if (!searchTerm.trim()) return text;
+          
+          const term = searchTerm.toLowerCase();
+          const textLower = text.toLowerCase();
+          const index = textLower.indexOf(term);
+          
+          if (index === -1) return text;
+          
+          const before = text.substring(0, index);
+          const match = text.substring(index, index + term.length);
+          const after = text.substring(index + term.length);
+          
+          return `${before}<span class="highlight">${match}</span>${after}`;
+        };
+        
+        tbody.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${searchTerm ? highlightText(student.ism, searchTerm) : student.ism}</td>
+            <td>${student.familiya}</td>
+            <td>${student.tel}</td>
+            <td>${student.dars}</td>
+            <td>${student.kurs}</td>
+            <td><strong>${student.score || 0}</strong></td>
+            <td>
+              ${formatDate(student.createdAt)}
+              <div class="date-info">${getTimeAgo(student.createdAt)}</div>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function getTimeAgo(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffMs = now - date;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+
+      if (diffMins < 1) return "hozirgina";
+      if (diffMins < 60) return `${diffMins} daqiqa oldin`;
+      if (diffHours < 24) return `${diffHours} soat oldin`;
+      if (diffDays === 1) return "1 kun oldin";
+      if (diffDays < 7) return `${diffDays} kun oldin`;
+      if (diffDays < 30) return `${Math.floor(diffDays / 7)} hafta oldin`;
+      return `${Math.floor(diffDays / 30)} oy oldin`;
+    }
+
+    // Qidiruv funksiyalari
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      renderStudentsTable(e.target.value);
+    });
+
+    document.getElementById('headerSearch').addEventListener('input', function(e) {
+      document.getElementById('searchInput').value = e.target.value;
+      renderStudentsTable(e.target.value);
+    });
+
+    document.getElementById('clearSearch').addEventListener('click', function() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('headerSearch').value = '';
+      renderStudentsTable('');
+    });
+
+    // Enter tugmasi bosilganda
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        renderStudentsTable(this.value);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+      renderStudentsTable();
+    });
+  </script>
+</body>
+</html>

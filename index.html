@@ -1,11 +1,845 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Co</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="icon" href="logo.jpg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: #f4f7f9;
+      color: #0f172a;
+      transition: background 0.4s, color 0.4s;
+    }
+    body.dark {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    header {
+      width: 100%;
+      height: 75px;
+      background: linear-gradient(120deg, #036666, #06b6d4, #a7f3d0);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header:hover { background: linear-gradient(120deg, #037272, #0ea5e9, #a5f3fc); }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: transform 0.3s ease;
+    }
+    .logo img:hover { transform: rotate(8deg) scale(1.05); }
+    .logo h2 { font-size: 22px; font-weight: 600; }
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 30px;
+      backdrop-filter: blur(6px);
+      width: 260px;
+    }
+    .search-container i { color: rgba(255,255,255,0.9); font-size: 18px; margin-right: 6px; }
+    .search-container input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      width: 100%;
+      font-size: 15px;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #38bdf8;
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+    .btn:hover { background: #0ea5e9; transform: translateY(-1px); }
+    #darkModeBtn {
+      background: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #darkModeBtn:hover { background: rgba(255,255,255,0.2); }
+    .right-toggle {
+      position: fixed;
+      top: 75px;
+      right: 0;
+      width: 200px;
+      height: 100%;
+      background: #055353;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: 0.3s ease;
+    }
+    .right-toggle a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px;
+      border-radius: 6px;
+      transition: 0.2s ease;
+    }
+    .right-toggle a:hover { background: rgba(255,255,255,0.1); color: #a3e635; }
+    .two-button { margin: 20px 0 0 20px; display: flex; gap: 10px; }
+    .two-button button {
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: none;
+      background-color: #0ea5e9;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+    .two-button button:hover { background-color: #075985; transform: translateY(-2px); }
+    :root { --radius: 14px; --gap: 16px; --shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .container {
+      max-width: 1100px;
+      margin: 25px 240px 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--gap);
+    }
+    .container > div {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: 0.3s ease;
+    }
+    .container > div:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .container p { font-size: 14px; color: #475569; margin-bottom: 6px; }
+    .container h3 { font-size: 28px; font-weight: 700; color: #0f172a; }
+    body.dark .container > div {
+      background: linear-gradient(180deg, rgba(51,65,85,0.9), rgba(30,41,59,0.9));
+      color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    body.dark .container p { color: #94a3b8; }
+    .container > div:nth-child(1){ background: linear-gradient(135deg,#14b8a6,#06b6d4); color:#fff; }
+    .container > div:nth-child(3){ background: linear-gradient(135deg,#f97316,#fb923c); color:#fff; }
+    .container > div:nth-child(4){ background: linear-gradient(135deg,#7c3aed,#4f46e5); color:#fff; }
+    @media (max-width: 900px){ .right-toggle { display: none; } .container { margin-right: 20px; } }
+    .schedule {
+      margin: 40px 220px 60px 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .top {
+      display:grid;
+      grid-template-columns:80px repeat(8,1fr);
+      background:#f1f5f9;
+      border-bottom:1px solid #e2e8f0;
+    }
+    .top .time-col { text-align:center; padding:10px; font-weight:600; color:#475569; }
+    .top .col { text-align:center; font-weight:600; color:#1e293b; padding:10px 0; }
+    .body {
+      display:grid;
+      grid-template-columns:80px repeat(8,1fr);
+      min-height:560px;
+      position:relative;
+    }
+    .times { border-right:1px solid #e5e7eb; background:#fafafa; }
+    .time-slot {
+      height:40px;
+      font-size:13px;
+      color:#6b7280;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-bottom:1px dashed #f0f0f0;
+    }
+    .grid { position:relative; grid-column:2/10; overflow:auto; }
+    .grid-inner { position:relative; height:100%; }
+    .grid-cell {
+      position: absolute;
+      border: 1px dashed rgba(0,0,0,0.05);
+      width: calc(100% / 8);
+      height: 40px;
+      box-sizing: border-box;
+    }
+    body.dark .grid-cell { border-color: rgba(255,255,255,0.1); }
+    .event {
+      position:absolute;
+      border-radius:8px;
+      padding:8px 10px;
+      color:#fff;
+      font-size:13px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      cursor:grab;
+      user-select:none;
+    }
+    .event .title{font-weight:700;}
+    .event .meta{font-size:12px;opacity:0.9;margin-top:4px;}
+    .badge {background:rgba(255,255,255,0.15);padding:3px 6px;border-radius:5px;margin-right:4px;}
+    .c-purple{background:linear-gradient(180deg,#6a4cff,#4a25d9)}
+    .c-blue{background:linear-gradient(180deg,#2ea6ff,#1766d6)}
+    .c-yellow{background:linear-gradient(180deg,#ffcf3f,#f39c12);color:#222}
+    .c-black{background:linear-gradient(180deg,#222,#000)}
+    .scroll-indicator{
+      height:8px;
+      background:#3b82f6;
+      border-radius:8px;
+      margin:10px auto;
+      width:60%;
+      box-shadow:0 2px 8px rgba(59,130,246,0.25);
+    }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: -210px;
+      background: #055353;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      min-width: 200px;
+      z-index: 1000;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 8px 12px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .dropdown-content a:hover { background: rgba(255,255,255,0.1); color: #a3e635; }
+    .dropdown:hover .dropdown-content { display: block; animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .container div {
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello world</h1>
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="logo">
+      <h2>Infinite Co</h2>
+    </div>
+    <div class="search-container">
+      <i class='bx bx-search'></i>
+      <input type="text" placeholder="Qidirish...">
+    </div>
+    <div class="header-right">
+      <button id="darkModeBtn"><i class='bx bx-moon'></i></button>
+      <button class="btn"><i class='bx bx-user-plus'></i> Qo‘shish</button>
+    </div>
+  </header>
+
+  <div class="right-toggle">
+    <a href="top.html">Toplar</a>
+    <div class="dropdown">
+      <a href="#">Lidlar ▾</a>
+      <div class="dropdown-content">
+        <a href="Lids1.html">Buyurtmalar ro‘yxati</a>
+        <a href="#">Birinchi darsga yozilganlar</a>
+      </div>
+    </div>
+    <a href="home.html">Guruh</a>
+    <a href="oquv.html">O‘quvchilar</a>
+    <a href="money.html">Moliya</a>
+    <a href="#">Nazorat</a>
+    <a href="#">Boshqaruv</a>
+    <a href="#">Marketing</a>
+    <a href="#">Sozlamalar</a>
+  </div>
+
+  <div class="two-button">
+    <button>Statistika ⬆</button>
+    <button>Filtr ⬆</button>
+  </div>
+
+  <div class="container">
+    <div><p>Buyurtma</p><h3>15</h3></div>
+    <div><p>Birinchi darsga keladiganlar</p><h3>23</h3></div>
+    <div><p>Yangi o‘quvchi</p><h3>26</h3></div>
+    <div><p>Aktiv o‘quvchi</p><h3>78</h3></div>
+    <div><p>Buyurtmadan ketganlar</p><h3>8</h3></div>
+    <div><p>Yangi o‘quvchidan ketganlar</p><h3>1</h3></div>
+    <div><p>Aktiv o‘quvchidan ketganlar</p><h3>0</h3></div>
+    <div><p>Qarzdor</p><h3>12</h3></div>
+    <div><p>Guruhlar</p><h3>15</h3></div>
+    <div><p>Birinchi tolovni qilganlar</p><h3>13</h3></div>
+    <div><p>Muzlatilgan</p><h3>3</h3></div>
+    <div><p>Arxiv</p><h3>3</h3></div>
+  </div>
+
+  <div class="schedule">
+    <div class="top">
+      <div class="time-col">Vaqt</div>
+      <div class="col">6-xona</div>
+      <div class="col">5-xona</div>
+      <div class="col">4-xona</div>
+      <div class="col">3-xona</div>
+      <div class="col">2-xona</div>
+      <div class="col">1-xona</div>
+      <div class="col">Room</div>
+      <div class="col">8-xona</div>
+      <div class="col">Uzbekiston</div>
+    </div>
+
+    <div class="body">
+      <div class="times">
+        <div class="time-slot">14:00</div>
+        <div class="time-slot">14:30</div>
+        <div class="time-slot">15:00</div>
+        <div class="time-slot">15:30</div>
+        <div class="time-slot">16:00</div>
+        <div class="time-slot">16:30</div>
+        <div class="time-slot">17:00</div>
+        <div class="time-slot">17:30</div>
+        <div class="time-slot">18:00</div>
+        <div class="time-slot">18:30</div>
+        <div class="time-slot">19:00</div>
+        <div class="time-slot">19:30</div>
+        <div class="time-slot">20:00</div>
+      </div>
+
+      <div class="grid">
+        <div class="grid-inner">
+          <script>
+            const gridInner = document.currentScript.parentElement;
+            for (let row = 0; row < 13; row++) {
+              for (let col = 0; col < 8; col++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.style.top = `${row * 40}px`;
+                cell.style.left = `${col * 12.5}%`;
+                gridInner.appendChild(cell);
+              }
+            }
+          </script>
+
+          <div class="event c-blue" style="top:140px; left:20%; height:120px;">
+            <div class="title">Mirzohid Ismoilov</div>
+            <div class="meta"><span class="badge">73/92</span><span class="badge">24/20</span></div>
+          </div>
+          <div class="event c-purple" style="top:220px; left:36%; height:100px;">
+            <div class="title">Topik 1-2</div>
+            <div class="meta"><span class="badge">24/26</span><span class="badge">2/25</span></div>
+          </div>
+          <div class="event c-black" style="top:200px; left:52%; height:100px;">
+            <div class="title">Kompyuter savodxonligi</div>
+            <div class="meta"><span class="badge">18/27</span><span class="badge">3/20</span></div>
+          </div>
+          <div class="event c-yellow" style="top:360px; left:52%; height:80px;">
+            <div class="title">Koreys tili</div>
+            <div class="meta"><span class="badge">21/92</span><span class="badge">1/20</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="scroll-indicator"></div>
+<script>
+// SOZLAMALAR MODALI
+const sozlamalarModal = document.createElement('div');
+sozlamalarModal.id = 'sozlamalarModal';
+sozlamalarModal.className = 'modal';
+sozlamalarModal.innerHTML = `
+  <div class="modal-content">
+    <span class="close" id="closeSozlamalarModal">&times;</span>
+    <h3><i class='bx bx-palette'></i> Sozlamalar</h3>
+    
+    <div class="settings-section">
+      <h4>Orqa Fon Rangi</h4>
+      <div class="color-picker">
+        <div class="color-option" data-color="#f4f7f9" style="background: #f4f7f9"></div>
+        <div class="color-option" data-color="#e0f7fa" style="background: #e0f7fa"></div>
+        <div class="color-option" data-color="#f0fdf4" style="background: #f0fdf4"></div>
+        <div class="color-option" data-color="#fef7ff" style="background: #fef7ff"></div>
+        <div class="color-option" data-color="#fefce8" style="background: #fefce8"></div>
+        <div class="color-option" data-color="#f1f5f9" style="background: #f1f5f9"></div>
+        <div class="color-option" data-color="#f8fafc" style="background: #f8fafc"></div>
+        <div class="color-option" data-color="#faf5ff" style="background: #faf5ff"></div>
+      </div>
+      
+      <div class="custom-color">
+        <label>Maxsus Rang:</label>
+        <input type="color" id="customColor" value="#f4f7f9">
+        <button class="apply-btn" onclick="applyCustomColor()">Qo'llash</button>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h4>Ko'rib chiqish</h4>
+      <div class="preview-box" id="colorPreview">
+        <p>Orqa fon rangining namunasi</p>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="save-btn" onclick="saveBackgroundColor()">
+        <i class='bx bx-save'></i> Saqlash
+      </button>
+      <button class="reset-btn" onclick="resetBackgroundColor()">
+        <i class='bx bx-reset'></i> Asl holatga qaytarish
+      </button>
+    </div>
+  </div>
+`;
+
+// CSS qo'shish
+const style = document.createElement('style');
+style.textContent = `
+  .color-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+  }
+  
+  .color-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .color-option:hover {
+    transform: scale(1.1);
+    border-color: #0ea5e9;
+  }
+  
+  .color-option.active {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+  }
+  
+  .custom-color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 10px;
+  }
+  
+  body.dark .custom-color {
+    background: #334155;
+  }
+  
+  .custom-color label {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  
+  #customColor {
+    width: 50px;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .apply-btn {
+    padding: 8px 15px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .apply-btn:hover {
+    background: #0284c7;
+  }
+  
+  .preview-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 10px;
+  }
+  
+  body.dark .preview-section {
+    background: #334155;
+  }
+  
+  .preview-box {
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px dashed #cbd5e1;
+    transition: background-color 0.3s ease;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .save-btn, .reset-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+  }
+  
+  .save-btn {
+    background: #10b981;
+  }
+  
+  .save-btn:hover {
+    background: #059669;
+  }
+  
+  .reset-btn {
+    background: #6b7280;
+  }
+  
+  .reset-btn:hover {
+    background: #4b5563;
+  }
+`;
+
+// DOMga qo'shish
+document.head.appendChild(style);
+document.body.appendChild(sozlamalarModal);
+
+// Sozlamalar modalini ochish funksiyasi
+function openSozlamalarModal() {
+  loadCurrentColor();
+  sozlamalarModal.style.display = "flex";
+}
+
+// Yopish funksiyalari
+document.getElementById('closeSozlamalarModal').onclick = () => {
+  sozlamalarModal.style.display = "none";
+};
+
+window.onclick = (e) => {
+  if (e.target === sozlamalarModal) {
+    sozlamalarModal.style.display = "none";
+  }
+};
+
+// Joriy rangni yuklash
+function loadCurrentColor() {
+  const savedColor = localStorage.getItem('backgroundColor') || '#f4f7f9';
+  document.body.style.background = savedColor;
+  
+  // Rang tanlovlarini yangilash
+  document.querySelectorAll('.color-option').forEach(option => {
+    option.classList.remove('active');
+    if (option.dataset.color === savedColor) {
+      option.classList.add('active');
+    }
+  });
+  
+  // Custom color inputni yangilash
+  document.getElementById('customColor').value = savedColor;
+  
+  // Previewni yangilash
+  document.getElementById('colorPreview').style.background = savedColor;
+}
+
+// Rang tanlash
+document.querySelectorAll('.color-option').forEach(option => {
+  option.addEventListener('click', function() {
+    const color = this.dataset.color;
+    
+    // Barcha aktiv klasslarni olib tashlash
+    document.querySelectorAll('.color-option').forEach(opt => {
+      opt.classList.remove('active');
+    });
+    
+    // Tanlangan rangga aktiv klass qo'shish
+    this.classList.add('active');
+    
+    // Previewni yangilash
+    document.getElementById('colorPreview').style.background = color;
+    document.getElementById('customColor').value = color;
+  });
+});
+
+// Custom rang qo'llash
+function applyCustomColor() {
+  const customColor = document.getElementById('customColor').value;
+  
+  // Barcha aktiv klasslarni olib tashlash
+  document.querySelectorAll('.color-option').forEach(opt => {
+    opt.classList.remove('active');
+  });
+  
+  // Previewni yangilash
+  document.getElementById('colorPreview').style.background = customColor;
+}
+
+// Rangni saqlash
+function saveBackgroundColor() {
+  const selectedColor = document.getElementById('customColor').value;
+  
+  // Orqa fon rangini o'zgartirish
+  document.body.style.background = selectedColor;
+  
+  // Saqlash
+  localStorage.setItem('backgroundColor', selectedColor);
+  
+  // Modalni yopish
+  sozlamalarModal.style.display = "none";
+  
+  // Xabar ko'rsatish
+  showNotification('Orqa fon rangi muvaffaqiyatli o\'zgartirildi!', 'success');
+}
+
+// Asl holatga qaytarish
+function resetBackgroundColor() {
+  const defaultColor = '#f4f7f9';
+  
+  // Orqa fon rangini asl holatga qaytarish
+  document.body.style.background = defaultColor;
+  
+  // Saqlash
+  localStorage.setItem('backgroundColor', defaultColor);
+  
+  // UI ni yangilash
+  loadCurrentColor();
+  
+  // Xabar ko'rsatish
+  showNotification('Orqa fon rangi asl holatga qaytarildi!', 'info');
+}
+
+// Xabar ko'rsatish funksiyasi
+function showNotification(message, type) {
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 15px 20px;
+    background: ${type === 'success' ? '#10b981' : '#3b82f6'};
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+  `;
+  
+  notification.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <i class='bx ${type === 'success' ? 'bx-check-circle' : 'bx-info-circle'}'></i>
+      <span>${message}</span>
+    </div>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  // 3 soniyadan keyin olib tashlash
+  setTimeout(() => {
+    notification.style.animation = 'slideOut 0.3s ease';
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 300);
+  }, 3000);
+}
+
+// Animatsiya CSS qo'shish
+const notificationStyle = document.createElement('style');
+notificationStyle.textContent = `
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+`;
+document.head.appendChild(notificationStyle);
+
+// Sahifa yuklanganda saqlangan rangni qo'llash
+document.addEventListener('DOMContentLoaded', function() {
+  const savedColor = localStorage.getItem('backgroundColor');
+  if (savedColor) {
+    document.body.style.background = savedColor;
+  }
+});
+
+// Right toggle menyusiga Sozlamalar linkini qo'shish
+const sozlamalarLink = document.createElement('a');
+sozlamalarLink.href = '#';
+sozlamalarLink.innerHTML = 'Sozlamalar';
+sozlamalarLink.onclick = (e) => {
+  e.preventDefault();
+  openSozlamalarModal();
+};
+
+// Right toggle menyusiga qo'shish
+const rightToggle = document.querySelector('.right-toggle');
+const marketingLink = rightToggle.querySelector('a[href="#"]:nth-child(7)'); // Marketing linkidan keyin
+rightToggle.insertBefore(sozlamalarLink, marketingLink.nextSibling);
+
+// Headerda Sozlamalar tugmasini qo'shish
+const sozlamalarBtn = document.createElement('button');
+sozlamalarBtn.className = 'btn';
+sozlamalarBtn.innerHTML = '<i class=\'bx bx-cog\'></i> Sozlamalar';
+sozlamalarBtn.onclick = openSozlamalarModal;
+
+// Header right qismiga qo'shish
+const headerRight = document.querySelector('.header-right');
+const darkModeBtn = document.getElementById('darkModeBtn');
+headerRight.insertBefore(sozlamalarBtn, darkModeBtn.nextSibling);
+
+// Nazorat statistikasini yuklash
+function loadNazoratStats() {
+  const students = JSON.parse(localStorage.getItem("students")) || [];
+  const groups = JSON.parse(localStorage.getItem("guruh")) || [];
+  
+  document.getElementById("totalStudents").textContent = students.length;
+  document.getElementById("activeGroups").textContent = groups.length;
+  
+  const avgScore = students.length > 0 
+    ? Math.round(students.reduce((sum, student) => sum + (student.score || 0), 0) / students.length)
+    : 0;
+  document.getElementById("avgScore").textContent = avgScore;
+  
+  loadRecentActivity();
+}
+
+// Boshqaruv sozlamalarini yuklash
+function loadBoshqaruvSettings() {
+  const settings = JSON.parse(localStorage.getItem("systemSettings")) || {};
+  document.getElementById("scoreSystem").value = settings.scoreSystem || "10";
+  document.getElementById("autoSave").value = settings.autoSave || "true";
+  
+  // System ma'lumotlari
+  document.getElementById("lastUpdate").textContent = new Date().toLocaleDateString('uz-UZ');
+  updateDBSize();
+}
+
+// Database hajmini yangilash
+function updateDBSize() {
+  const data = localStorage.getItem("students");
+  const size = data ? (new Blob([data]).size / 1024).toFixed(2) : "0";
+  document.getElementById("dbSize").textContent = size + " KB";
+}
+
+// So'nggi faolliklarni yuklash
+function loadRecentActivity() {
+  const activities = JSON.parse(localStorage.getItem("activities")) || [];
+  const activityList = document.getElementById("activityList");
+  
+  activityList.innerHTML = activities.slice(-5).map(activity => `
+    <div class="activity-item">
+      <strong>${activity.action}</strong> - ${new Date(activity.timestamp).toLocaleString('uz-UZ')}
+    </div>
+  `).join('');
+}
+
+// Faollik qo'shish
+function addActivity(action) {
+  const activities = JSON.parse(localStorage.getItem("activities")) || [];
+  activities.push({
+    action: action,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem("activities", JSON.stringify(activities.slice(-50))); // Faqat oxirgi 50 tasi
+}
+
+// Qo'shimcha funksiyalar
+function backupData() {
+  const data = localStorage.getItem("students");
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `infinite_co_backup_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  addActivity("Ma'lumotlar backup qilindi");
+  showNotification("✅ Ma'lumotlar muvaffaqiyatli saqlandi!", 'success');
+}
+
+function resetAllData() {
+  if (confirm("⚠️ BARCHA ma'lumotlar o'chiriladi! Rostan ham davom etasizmi?")) {
+    localStorage.clear();
+    addActivity("Barcha ma'lumotlar tozalandi");
+    showNotification("✅ Barcha ma'lumotlar tozalandi!", 'success');
+    setTimeout(() => location.reload(), 1500);
+  }
+}
+
+function exportToExcel() {
+  showNotification("📊 Excel export funksiyasi ishga tushdi!", 'info');
+  addActivity("Excel ga export qilindi");
+}
+
+function importData() {
+  showNotification("📥 Import funksiyasi ishga tushdi!", 'info');
+  addActivity("Ma'lumotlar import qilindi");
+}
+
+function clearOldData() {
+  showNotification("🗑️ Eski ma'lumotlar tozalandi!", 'info');
+  addActivity("Eski ma'lumotlar tozalandi");
+}
+
+function showDetailedStats() {
+  showNotification("📈 Batafsil statistika ko'rsatilmoqda!", 'info');
+  addActivity("Batafsil statistika ko'rsatildi");
+}
+
+function addNewUser() {
+  showNotification("👤 Yangi admin qo'shish funksiyasi!", 'info');
+  addActivity("Yangi admin qo'shildi");
+}
+
+function viewActivityLog() {
+  showNotification("📋 Faollik logi ko'rsatilmoqda!", 'info');
+  addActivity("Faollik logi ko'rsatildi");
+}
+</script>
+
+
 </body>
 </html>
